@@ -301,7 +301,7 @@ BlitShapeClipped_3A:
         je short .8
 .7:
         LD mov, ecx, eax
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         movsb
         add edi, dword [byte ebp-010h]
         LD add, esi, ebx
@@ -317,7 +317,7 @@ BlitShapeClipped_3A:
         jmp short .10
 .9:
         LD mov, ecx, eax
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         add edi, dword [byte ebp-010h]
         LD add, esi, ebx
         dec edx
@@ -332,7 +332,7 @@ BlitShapeClipped_3A:
         je short .14
 .12:
         mov ecx, dword [byte ebp-01Ch]
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         movsb
         LD add, esi, ebx
         dec edx
@@ -340,7 +340,7 @@ BlitShapeClipped_3A:
         jmp near .1
 .13:
         mov ecx, dword [byte ebp-01Ch]
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         LD add, esi, ebx
         dec edx
         jg short .13

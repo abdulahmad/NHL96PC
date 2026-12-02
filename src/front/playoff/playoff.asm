@@ -103,7 +103,7 @@ RunPlayoffMenus_A6:
         ja short RunPlayoffMenus_A6
         mov ecx, 8
         mov edi, PlayoffMenuCommands
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+PlayoffMenuJumpTable]
 RunPlayoffMenus_CD:
         mov eax, esi

@@ -1026,7 +1026,7 @@ PaEvent:
         ja near FindClipIndex_55
         mov ecx, 0Eh
         mov edi, PaMasksFrom12Bits
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         lea eax, [byte ebp+020h]
         add eax, byte 4
         jmp dword [nosplit cs:ecx*4+PaLongMaskJumpTable]
@@ -1152,7 +1152,7 @@ PaEvent_CD:
         ja near PaEvent_20E
         mov ecx, 0Bh
         mov edi, PaMasksFrom9Bits
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+PaShortMaskJumpTable]
 PaEvent_1B4:
         call rand_

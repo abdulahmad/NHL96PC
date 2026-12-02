@@ -442,7 +442,7 @@ NextControllerDevice:
         ja near NextControllerDevice_4D0
         mov ecx, 9
         mov edi, NextControllerDeviceMasks
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+NextControllerDeviceJumpTable]
 NextControllerDevice_2C:
         test byte [byte ebp+010h], 1
@@ -1129,7 +1129,7 @@ DeviceIconShape:
 .3:
         mov ecx, 9
         mov edi, DeviceIconCodes
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+DeviceIconJumpTable]
 DeviceIconShape_51:
         movsx eax, bx

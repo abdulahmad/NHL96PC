@@ -30,7 +30,7 @@ start:
         db 073h,074h                            ; insn: raw (target B639A unlabelled)
         db 065h,06Dh                            ; insn: insd
         and byte [cs:eax], ch
-        arpl word [ecx], bp
+        db 063h,029h                            ; insn: arpl word [ecx],bp (NASM 3 would add a 66h prefix)
         and byte [byte ebx+06Fh], al
         db 070h,079h                            ; insn: raw (target B63AB unlabelled)
         jb short start_74.2
@@ -63,7 +63,7 @@ start:
         db 065h,064h,02Eh,08Dh,040h,00h         ; insn: lea eax,[eax]
         dd ___begtext
 start_74:
-        arpl word [byte edi+06Eh], bp
+        db 063h,06Fh,06Eh                       ; insn: arpl word [edi+6Eh],bp (NASM 3 would add a 66h prefix)
         db 00h
 .1:
         sti

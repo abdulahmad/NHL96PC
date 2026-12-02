@@ -2827,7 +2827,7 @@ RunSeasonMenus_138:
         ja near RunSeasonMenus_CB
         mov ecx, 0Ch
         mov edi, SeasonMenuCommands
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+SeasonMenuCommandJumpTable]
 RunSeasonMenus_182:
         call StandingsScreen

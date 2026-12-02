@@ -459,7 +459,7 @@ WssOpen:
         ja near WssOpen_BD
         mov ecx, 8
         mov edi, WssRateOffsets
-        repne scasw
+        db 0F2h,066h,0AFh                       ; insn: repne scasw (prefixes in the retail order; NASM 3 puts 66h first)
         jmp dword [nosplit cs:ecx*4+WssOpenJumpTable]
 WssOpen_57:
         mov dword [WssFormat], 801h

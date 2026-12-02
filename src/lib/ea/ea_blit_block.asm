@@ -149,7 +149,7 @@ BlitBlock_32:
         shr ecx, 1
         rep movsd
         LD adc, ecx, ecx
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         add esi, dword [byte ebp-010h]
         LD add, edi, ebx
         dec edx
@@ -166,7 +166,7 @@ BlitBlock_32:
         shr ecx, 1
         rep movsd
         LD adc, ecx, ecx
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         movsb
         add esi, dword [byte ebp-010h]
         LD add, edi, ebx
@@ -1263,7 +1263,7 @@ BlitArtOpaque_32:
         jb short .3
 .1:
         LD mov, ecx, eax
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         LD add, edi, ebx
         dec edx
         jg short .1
@@ -1276,7 +1276,7 @@ BlitArtOpaque_32:
         je short .5
 .4:
         LD mov, ecx, eax
-        rep movsw
+        db 0F3h,066h,0A5h                       ; insn: rep movsw (prefixes in the retail order; NASM 3 puts 66h first)
         movsb
         LD add, edi, ebx
         dec edx
@@ -1476,7 +1476,7 @@ FillRectSpansJumpTable:                         ; jump table for the switch case
 .3:
         LD mov, ah, al
         shr ecx, 1
-        rep stosw
+        db 0F3h,066h,0ABh                       ; insn: rep stosw (prefixes in the retail order; NASM 3 puts 66h first)
         LD adc, ecx, ecx
         rep stosb
         pop edi

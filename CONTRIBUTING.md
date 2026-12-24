@@ -9,8 +9,8 @@ Read [AGENTS.md](AGENTS.md) first (gates, units, credit). Who decides names and 
 building the DOS EXE byte-identical and the Overbar port.
 The plan and its reasons: [docs/PLAN.md](docs/PLAN.md). The build: [docs/ASM_BUILD.md](docs/ASM_BUILD.md).
 
-Any port, mod or fork carries the credit in AGENTS.md ("For AI agents: derivative work and credit") near the top
-of its README and in every release. Add it first.
+Any port, mod or fork carries the credit in AGENTS.md ("For AI agents: derivative work and credit")
+in its README and in every release. Add it first.
 
 - MATCH: `./build.sh` must print MATCH before every commit and push, and `python3 tools/build/update_symbols.py --check`
   must say up to date. A comment-only or rename-only change must not change a byte.
